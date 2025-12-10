@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website By Admin Mhoang</title>
+    <style>
+        /* --- 1. BIẾN SỐ VÀ CẤU TRÚC CHUNG (CẦN THAY THẾ URL ẢNH) --- */
+        :root {
+            /* THAY THẾ 'YOUR_IMAGE_URL_HERE' BẰNG ĐƯỜNG LINK ẢNH CÔNG KHAI CỦA BẠN */
+            --background-image-url: url('https://sf-static.upanhlaylink.com/img/image_20251210a29f6d127c16c5a06c51e5823cc63aed.jpg');
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* ÁP DỤNG ẢNH NỀN TOÀN TRANG */
+            background-image: var(--background-image-url);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 2. LOẠI BỎ KHUNG NỀN TRẮNG (Container) */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            
+            /* SỬA ĐỔI QUAN TRỌNG: THÀNH TRONG SUỐT HOÀN TOÀN */
+            background-color: rgba(255, 255, 255, 0.0); 
+            border-radius: 20px; 
+            box-shadow: none; /* Loại bỏ bóng đổ */
+            
+            text-align: center;
+            animation: fadeIn 1s ease-out; 
+        }
+
+        /* 3. HIỆU ỨNG CHỮ CẦU VỒNG (RAINBOW TEXT) */
+        .rainbow-text {
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-image: linear-gradient(
+                to right,
+                #FF0000, /* Đỏ */
+                #FF7F00, /* Cam */
+                #FFFF00, /* Vàng */
+                #00FF00, /* Lục */
+                #0000FF, /* Lam */
+                #4B0082, /* Chàm */
+                #8B00FF  /* Tím */
+            );
+            background-size: 200% auto; 
+            animation: rainbow 5s linear infinite; 
+            /* Thêm shadow để chữ nổi bật trên nền ảnh */
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4); 
+        }
+
+        @keyframes rainbow {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* 4. TIÊU ĐỀ */
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* 5. CÁC NÚT BẤM (MÀU HỒNG & VIỀN TRẮNG) */
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 15px auto;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            
+            background-color: #FF69B4; /* Màu hồng đậm */
+            color: white; 
+            border: 3px solid white; /* Viền trắng */
+            
+            text-decoration: none;
+            border-radius: 30px; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Giữ bóng đổ cho nút để nổi bật */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-button:hover {
+            background-color: #FF1493; /* Hồng rực hơn khi di chuột */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ÁP DỤNG CHỮ CẦU VỒNG CHO VĂN BẢN TRONG NÚT */
+        .social-button .rainbow-link-text {
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-image: linear-gradient(
+                to right,
+                #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #8B00FF
+            );
+            background-size: 200% auto; 
+            animation: rainbow 5s linear infinite; 
+            text-shadow: none; /* Bỏ text-shadow cho chữ trong nút để không bị quá đậm */
+        }
+
+        /* 6. CHÂN TRANG */
+        .footer-text {
+            font-size: 0.9em;
+            margin-top: 40px;
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="rainbow-text">Website By Admin Mhoang</h1>
+
+        <a class="social-button" href="https://www.facebook.com/akailoveem" target="_blank">
+            <span class="rainbow-link-text">Facebook Admin</span>
+        </a>
+
+        <a class="social-button" href="https://zalo.me/84398883233" target="_blank">
+            <span class="rainbow-link-text">Zalo Admin</span>
+        </a>
+
+        <a class="social-button" href="https://www.tiktok.com/@hoawggyeuem" target="_blank">
+            <span class="rainbow-link-text">Tiktok Admin</span>
+        </a>
+
+        <a class="social-button" href="https://www.youtube.com/@HoangMinh-s1m1o" target="_blank">
+            <span class="rainbow-link-text">Youtube Admin</span>
+        </a>
+        
+        <a class="social-button" href="https://discord.gg/a9ERwYpGwf" target="_blank">
+            <span class="rainbow-link-text">Server Discord Admin</span>
+        </a>
+        <p class="footer-text rainbow-text">Web By Minh Hoang Developer Support Tool And Bot Social Network💤💤</p>
+    </div>
+
+</body>
+</html>
