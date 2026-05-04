@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Website By Admin Mhoang</title>
     <style>
-        /* --- 1. BIẾN SỐ VÀ CẤU TRÚC CHUNG (CẦN THAY THẾ URL ẢNH) --- */
+        /* --- CẦN CHỈNH SỬA Ở ĐÂY: Thay URL ảnh của bạn --- */
         :root {
             /* THAY THẾ 'YOUR_IMAGE_URL_HERE' BẰNG ĐƯỜNG LINK ẢNH CÔNG KHAI CỦA BẠN */
-            --background-image-url: url('https://sf-static.upanhlaylink.com/img/image_20251210a29f6d127c16c5a06c51e5823cc63aed.jpg');
+            --background-image-url: url('https://sf-static.upanhlaylink.com/img/image_20260505616e1680b7b76cd2159f6e4711356289.jpg');
         }
+        /* ------------------------------------------------ */
 
+        /* --- CSS NỀN VÀ CẤU TRÚC CHUNG --- */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             
-            /* ÁP DỤNG ẢNH NỀN TOÀN TRANG */
+            /* ÁP DỤNG ẢNH NỀN */
             background-image: var(--background-image-url);
-            background-size: cover;
-            background-attachment: fixed;
+            background-size: cover; /* Đảm bảo ảnh che phủ toàn bộ màn hình */
+            background-attachment: fixed; /* Giữ ảnh nền cố định khi cuộn */
             background-position: center;
             
             display: flex;
@@ -29,22 +31,19 @@
             box-sizing: border-box;
         }
 
-        /* 2. LOẠI BỎ KHUNG NỀN TRẮNG (Container) */
         .container {
             width: 100%;
             max-width: 500px;
             padding: 30px;
-            
-            /* SỬA ĐỔI QUAN TRỌNG: THÀNH TRONG SUỐT HOÀN TOÀN */
-            background-color: rgba(255, 255, 255, 0.0); 
+            /* Tạo hiệu ứng mờ nhẹ cho khung chính để dễ đọc chữ */
+            background-color: rgba(255, 255, 255, 0.9); 
             border-radius: 20px; 
-            box-shadow: none; /* Loại bỏ bóng đổ */
-            
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             text-align: center;
             animation: fadeIn 1s ease-out; 
         }
 
-        /* 3. HIỆU ỨNG CHỮ CẦU VỒNG (RAINBOW TEXT) */
+        /* --- CSS HIỆU ỨNG CHỮ CẦU VỒNG (Giữ nguyên) --- */
         .rainbow-text {
             color: transparent;
             background-clip: text;
@@ -61,8 +60,6 @@
             );
             background-size: 200% auto; 
             animation: rainbow 5s linear infinite; 
-            /* Thêm shadow để chữ nổi bật trên nền ảnh */
-            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4); 
         }
 
         @keyframes rainbow {
@@ -71,7 +68,7 @@
             }
         }
 
-        /* 4. TIÊU ĐỀ */
+        /* --- CSS TIÊU ĐỀ --- */
         h1 {
             font-size: 2.5em;
             margin-bottom: 30px;
@@ -79,7 +76,7 @@
             letter-spacing: 1px;
         }
 
-        /* 5. CÁC NÚT BẤM (MÀU HỒNG & VIỀN TRẮNG) */
+        /* --- CSS CHO CÁC NÚT BẤM (Màu hồng và viền trắng) --- */
         .social-button {
             display: flex;
             align-items: center;
@@ -90,15 +87,16 @@
             font-size: 1.1em;
             font-weight: 600;
             
-            background-color: #FF69B4; /* Màu hồng đậm */
-            color: white; 
+            /* THAY ĐỔI MÀU NÚT VÀ VIỀN */
+            background-color: #FF69B4; /* Màu hồng đậm (Hot Pink) */
+            color: white; /* Màu chữ trắng để nổi bật */
             border: 3px solid white; /* Viền trắng */
             
             text-decoration: none;
             border-radius: 30px; 
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Giữ bóng đổ cho nút để nổi bật */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
             position: relative;
             overflow: hidden;
         }
@@ -106,11 +104,18 @@
         .social-button:hover {
             background-color: #FF1493; /* Hồng rực hơn khi di chuột */
             transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
         }
 
         /* ÁP DỤNG CHỮ CẦU VỒNG CHO VĂN BẢN TRONG NÚT */
+        .social-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CHỮ CẦU VỒNG BÊN TRONG NÚT */
         .social-button .rainbow-link-text {
+            /* Áp dụng lại hiệu ứng cầu vồng như các chữ khác */
             color: transparent;
             background-clip: text;
             -webkit-background-clip: text;
@@ -120,10 +125,9 @@
             );
             background-size: 200% auto; 
             animation: rainbow 5s linear infinite; 
-            text-shadow: none; /* Bỏ text-shadow cho chữ trong nút để không bị quá đậm */
         }
 
-        /* 6. CHÂN TRANG */
+        /* --- CSS CHÂN TRANG --- */
         .footer-text {
             font-size: 0.9em;
             margin-top: 40px;
@@ -141,26 +145,19 @@
     <div class="container">
         <h1 class="rainbow-text">Website By Admin Mhoang</h1>
 
-        <a class="social-button" href="https://www.facebook.com/akailoveem" target="_blank">
-            <span class="rainbow-link-text">Facebook Admin</span>
-        </a>
-
-        <a class="social-button" href="https://zalo.me/84398883233" target="_blank">
+        <a class="social-button" href="https://zalo.me/84345982534" target="_blank">
             <span class="rainbow-link-text">Zalo Admin</span>
         </a>
 
-        <a class="social-button" href="https://www.tiktok.com/@hoawggyeuem" target="_blank">
+        <a class="social-button" href="https://www.tiktok.com/@boylowkeyyeue" target="_blank">
             <span class="rainbow-link-text">Tiktok Admin</span>
         </a>
 
         <a class="social-button" href="https://www.youtube.com/@HoangMinh-s1m1o" target="_blank">
             <span class="rainbow-link-text">Youtube Admin</span>
         </a>
-        
-        <a class="social-button" href="https://discord.gg/a9ERwYpGwf" target="_blank">
-            <span class="rainbow-link-text">Server Discord Admin</span>
-        </a>
-        <p class="footer-text rainbow-text">Web By Minh Hoang Developer Support Tool And Bot Social Network💤💤</p>
+
+        <p class="footer-text rainbow-text">Web By Minh Hoang Forever Thu Ngann</p>
     </div>
 
 </body>
